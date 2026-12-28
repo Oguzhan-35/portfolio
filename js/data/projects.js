@@ -76,7 +76,7 @@ export const projects = [
       'Black Friday discounts cannibalised revenue: orders +19% vs October, net revenue down about 15%',
       'Acquisition channel is not the lever — repeat rate is roughly 25–28% in every channel',
     ],
-    technologies: ['SQL', 'SQLite', 'Python', 'BRD', 'User Stories', 'Process Mapping'],
+    technologies: ['SQL', 'SQLite', 'BRD', 'User Stories', 'Process Mapping'],
     image: null,
     github: 'https://github.com/Oguzhan-35/ba-portfolio-retail-analysis',
     demo: null,
