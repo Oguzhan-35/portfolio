@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The site serves this page at /book (no trailing slash). -->
+<base href="/book/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oğuzhan Kul — Portfolio Book</title>
-<meta name="description" content="An interactive 3D portfolio: a hardcover book on a desk. Business analysis, data and web projects by Oğuzhan Kul.">
+<title>Oğuzhan Kul, 3D book</title>
+<meta name="description" content="An interactive 3D portfolio: a hardcover book on a desk. Data analysis and web projects by Oğuzhan Kul.">
 <meta name="theme-color" content="#050403">
 <link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="book.css">
@@ -19,7 +21,6 @@
 </header>
 
 <section class="hero" id="hero">
-  <p class="eyebrow">Portfolio</p>
   <h1>Oğuzhan Kul</h1>
   <p class="tag" id="tag"></p>
   <button class="open" id="openBtn" type="button">Open the book</button>
@@ -32,7 +33,7 @@
   <button id="close" type="button" class="ghost">Close book</button>
 </nav>
 
-<p class="loading" id="loading">Lighting the lamp…</p>
+<p class="loading" id="loading">Loading…</p>
 
 <div class="nogl" id="nogl" hidden>
   <h2>This book needs WebGL.</h2>
@@ -47,6 +48,6 @@
 </section>
 
 <noscript><p class="nogl">This portfolio book needs JavaScript. <a href="../">Open the classic site</a>.</p></noscript>
-<script type="module" src="book.js"></script>
+<script type="module" src="book.js?v=2"></script>
 </body>
 </html>

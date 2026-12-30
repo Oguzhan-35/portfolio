@@ -59,7 +59,7 @@ a { color: inherit; }
   left: clamp(1.4rem, 5vw, 4.5rem);
   top: 50%;
   transform: translateY(-50%);
-  max-width: min(30rem, 90vw);
+  max-width: min(15rem, 90vw);
   z-index: 2;
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
@@ -77,7 +77,7 @@ a { color: inherit; }
 }
 h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   line-height: 1;
   letter-spacing: -0.03em;
   font-weight: 800;

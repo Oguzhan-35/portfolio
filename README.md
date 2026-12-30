@@ -1,6 +1,6 @@
 # Oğuzhan Kul — Kişisel Site / Portfolyo
 
-İş analisti başvuruları için hazırlanmış kişisel portfolyo sitesi.
+Junior data analyst başvuruları için hazırlanmış kişisel portfolyo sitesi.
 Saf HTML + CSS + JavaScript; framework, build adımı veya bağımlılık yok.
 GitHub'a atıp Vercel'e bağladığınız anda yayına girer.
 
@@ -23,26 +23,20 @@ Ardından `http://localhost:4323` adresini açın.
 > modül yüklemeyi güvenlik nedeniyle engeller. Sayfa boş görünür.
 > Yukarıdaki sunucuyu kullanın.
 
-Claude Code içinden çalıştırmak isterseniz `.claude/launch.json` içinde
-`portfolio` adlı hazır bir yapılandırma var.
-
 ---
 
 ## İçeriği nereden değiştiririm
 
-Tasarım koduna hiç dokunmadan tüm içerik `js/data/` altındaki dört
+Tasarım koduna hiç dokunmadan tüm içerik `js/data/` altındaki beş
 dosyadan yönetilir:
 
 | Dosya | Ne var içinde |
 | --- | --- |
-| `js/data/profile.js` | Ad, unvan, hero metinleri, iletişim bağlantıları, CV dosyası yolu, "About" paragrafları, spec kartı satırları |
-| `js/data/skills.js` | Yetkinlik kategorileri ve içlerindeki maddeler |
-| `js/data/projects.js` | Projeler (şu an **boş** — aşağıya bakın) |
+| `js/data/profile.js` | Ad, unvan, giriş metni, araçlar, iletişim bağlantıları, CV dosyası yolu |
+| `js/data/skills.js` | Yetkinlik satırları |
+| `js/data/projects.js` | Giriş grafiği ve veri projeleri; bütün sayılar projelerin GitHub belgelerinden |
 | `js/data/websites.js` | Yapılan web siteleri |
-| `js/data/resume.js` | CV: özet, eğitim, deneyim, diller, sertifikalar, başarılar |
-
-Her dosyanın başında ne yapacağını anlatan bir yorum ve kopyalayıp
-doldurabileceğiniz bir şablon var.
+| `js/data/resume.js` | Deneyim satırları, iş geçmişi ve eğitim |
 
 **Genel kural:** bir alan `null` veya boş dizi ise, ona ait düğme/bölüm
 hiç basılmaz. Böylece kırık link veya çalışmayan buton oluşmaz.
@@ -71,26 +65,12 @@ paylaşımda görsel hiç çıkmaz.
 
 ### 2. CV PDF'i — ✅ tamam
 
-`assets/cv/oguzhan-kul-cv.pdf` yerinde (tek sayfa, ~70 KB) ve
-`profile.cvFile` ona işaret ediyor. "Download CV" düğmesi üç yerde
-birden görünüyor: üst bar, hero ve CV bölümü.
+`assets/cv/oguzhan-kul-cv.pdf` yerinde ve `profile.cvFile` ona işaret
+ediyor. İndirme düğmesi giriş bölümünde.
 
-**CV'yi güncellemek istediğinizde:**
-
-1. `assets/cv/oguzhan-kul-cv.html` dosyasını düzenleyin (kaynak budur).
-2. PDF'i yeniden üretin — iki yol var:
-
-   **Komutla (hızlı):**
-   ```bash
-   "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="assets/cv/oguzhan-kul-cv.pdf" "assets/cv/oguzhan-kul-cv.html"
-   ```
-
-   **Elle:** HTML'i tarayıcıda açın → `Ctrl+P` → Hedef: PDF olarak
-   kaydet → "Üstbilgi ve altbilgi" işaretini kaldırın → aynı klasöre
-   aynı adla kaydedin.
-
-3. Sitedeki CV bölümü ayrı bir kaynaktan basılıyor: `js/data/resume.js`.
-   İçerik değiştiyse **ikisini birden** güncelleyin.
+CV'yi güncellerken yeni PDF'i aynı adla bu klasöre koyun ve içeriği
+değiştiyse `js/data/resume.js` ile `js/data/skills.js` dosyalarını da
+aynı bilgiye getirin.
 
 > `vercel.json` içinde `/assets/cv/` için ayrı bir önbellek kuralı var
 > (1 saat). Diğer `assets/` dosyaları bir yıl `immutable` önbelleklenir;
@@ -126,26 +106,10 @@ Ardından ~150 KB altına inecek şekilde JPEG'e çevirip
 alanına yolu yazın. `null` bırakırsanız kart, site adının baş
 harfleriyle tasarlanmış bir yer tutucu çizer — bozuk görsel çıkmaz.
 
-### 5. Projeler bölümü
+### 5. E-posta adresi — ✅ tamam
 
-`js/data/projects.js` içindeki dizi **boş**. Uydurma proje eklenmedi;
-bölüm şu an "Projects are being written up." şeklinde bir boş durum
-gösteriyor.
-
-CV'nize göre buraya girebilecek gerçek adaylar:
-- Python ile yazdığınız otomasyonlar
-- Ders kapsamında yaptığınız SQL / Power BI analizleri
-
-Dosyadaki şablonu kopyalayıp doldurmanız yeterli. İlk proje eklendiği
-anda kartlar ve (birden fazla kategori olursa) filtre çipleri otomatik
-belirir.
-
-### 6. E-posta adresi — ✅ tamam
-
-Hem sitede (`js/data/profile.js`, JSON-LD, `index.html`) hem CV'de
-(`assets/cv/oguzhan-kul-cv.html`) `oguzhankul01@hotmail.com`
-kullanılıyor. Eski CV'deki `Oguzhankul1290@gmail.com` artık hiçbir
-yerde geçmiyor.
+Sitede ve CV'de aynı adres kullanılıyor. Sitede iki yerde geçiyor:
+`js/data/profile.js` ve `index.html`.
 
 ---
 
@@ -181,23 +145,24 @@ portfolio/
 ├── 404.html                Bulunamadı sayfası
 ├── css/
 │   ├── fonts.css           @font-face tanımları
-│   └── style.css           Tüm tasarım — 17 bölüm hâlinde yorumlanmış
+│   └── style.css           Tüm tasarım
 ├── js/
 │   ├── theme.js            Tema seçimini ilk boyamadan önce uygular
 │   ├── render.js           Veriyi DOM'a çevirir
-│   ├── main.js             Davranışlar (menü, tema, modal, reveal, filtre)
+│   ├── main.js             Davranışlar (menü, tema, detay penceresi)
 │   └── data/
 │       ├── profile.js      ┐
 │       ├── skills.js       │ İÇERİK BURADA
 │       ├── projects.js     │
 │       ├── websites.js     │
 │       └── resume.js       ┘
+├── book/                   3B kitap sürümü; aynı veri dosyalarını kullanır
 ├── assets/
-│   ├── fonts/              Manrope (woff2, latin & latin-ext)
+│   ├── fonts/              Manrope ve Fredoka (woff2)
 │   ├── img/logo.png        Koe Design logosu — açık tema (siyah/beyaz zemin)
 │   ├── img/logo-dark.png   Koe Design logosu — koyu tema + favicon (beyaz/siyah zemin)
 │   ├── img/websites/       Site ekran görüntüleri (JPEG, ~1400px)
-│   └── cv/                 CV PDF'i buraya (şu an boş)
+│   └── cv/                 CV PDF'i
 ├── vercel.json             Güvenlik başlıkları ve önbellek kuralları
 ├── robots.txt
 ├── sitemap.xml
@@ -211,8 +176,7 @@ portfolio/
 
 **Yaklaşım:** Mobile-first. `style.css` içindeki temel kurallar telefon
 için yazılmıştır; büyük ekranlar `min-width` medya sorgularıyla üzerine
-eklenir. Kırılma noktaları: 640px, 700px, 720px, 880px, 900px
-(masaüstü navigasyonu), 980px, 1040px, 1060px.
+eklenir. Kırılma noktaları: 800px ve 900px (masaüstü navigasyonu).
 
 **Renk paleti:** Koyu tema varsayılan. Vurgu rengi pirinç sarısı
 (`#E0A93F`) — developer portfolyolarının çoğunun kullandığı neon
@@ -229,16 +193,12 @@ botları zaten sadece bu etiketleri okur, JS çalıştırmaz — yani paylaşım
 önizlemeleri etkilenmez. Google ise JS çalıştırır.
 
 **Erişilebilirlik:** İçeriğe atlama bağlantısı, `aria-expanded` /
-`aria-controls` ile hamburger, `role="tab"` + `aria-selected` ile filtre
-çipleri, `<dialog>` ile yerel odak tuzağı ve ESC, tüm ikonlarda
+`aria-controls` ile hamburger, `<dialog>` ile yerel odak tuzağı ve ESC, tüm ikonlarda
 `aria-hidden` + erişilebilir etiket, görünür klavye odağı,
 `prefers-reduced-motion` desteği.
 
 **Performans:** Sıfır harici istek — font, ikon, CSS, JS hepsi kendi
-alan adından. İkonlar tek bir satır içi SVG sprite. Hero arka planı
-görsel veya canvas değil, saf CSS (grid + radial gradient). Scroll
-dinleyicisi `requestAnimationFrame` ile sınırlandırılmış ve `passive`.
-Görsellerde `loading="lazy"` + `width`/`height` (CLS önlenir).
+alan adından. İkonlar tek bir satır içi SVG sprite. Görsellerde `loading="lazy"` + `width`/`height` (CLS önlenir).
 
 **Gizlilik:** Çerez yok, analiz aracı yok, üçüncü taraf isteği yok.
 Bu yüzden çerez onay çubuğu da gerekmiyor. `localStorage`'da sadece
@@ -259,8 +219,8 @@ Internet Explorer desteklenmez.
 ## Sık yapılacak değişiklikler
 
 **Vurgu rengini değiştirmek:** `css/style.css` en üstteki `:root` bloğu
-(`--accent`, `--accent-2`, `--accent-dim`, `--accent-line`) ve açık tema
-için `[data-theme='light']` bloğundaki aynı dört değişken.
+(`--accent`, `--accent-2`, `--accent-line`) ve açık tema
+için `[data-theme='light']` bloğundaki aynı değişkenler.
 
 **Zemin rengini (`--bg`) değiştirmek — logoya dikkat:** Logo PNG'lerinin
 kendi zemini, sayfa zeminiyle **birebir aynı renge** pişirilmiş durumda
@@ -270,14 +230,8 @@ sayesinde. `--bg` değerini değiştirirseniz bu iki dosyayı da yeni renge
 göre yeniden üretmeniz gerekir, yoksa logonun arkasında hafif farklı
 tonda bir kare belirir.
 
-**Hero'daki spec kartına satır eklemek:** `profile.js` içindeki `spec`
-dizisine `{ key: '...', value: '...' }` ekleyin. `accent: true` eklerseniz
-değer pirinç renginde çıkar.
-
 **Bölüm sırasını değiştirmek:** `index.html` içindeki `<section>`
-bloklarını taşıyın; navigasyondaki `href`'ler ve mobil menüdeki
-numaraları da güncelleyin.
+bloklarını taşıyın.
 
 **Yeni bölüm eklemek:** `index.html`'e bir `<section id="...">` ekleyin,
-navigasyona ve mobil menüye link koyun. Bölüm başlığı için `.shead`
-kalıbını kopyalayın.
+navigasyona ve mobil menüye link koyun.

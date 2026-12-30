@@ -1,6 +1,7 @@
 # Lisanslar ve kaynaklar
 
-Bu depoda üçüncü taraflara ait tek varlık yazı tipidir. Geri kalan her şey
+Bu depoda üçüncü taraflara ait varlıklar yazı tipleri ve `book/` klasöründeki
+3B kütüphane ve modellerdir. Geri kalan her şey
 (logo, ekran görüntüleri, metinler, kod) Oğuzhan Kul'a aittir.
 
 ---
@@ -23,7 +24,18 @@ türetilmiş sürümler "Manrope" adını taşıyamaz. Bu projede dosyalar
 değiştirilmeden, yalnızca `latin` ve `latin-ext` alt kümeleri halinde
 sunulmaktadır.
 
-Yazı tipi kendi sunucumuzdan servis edilir; Google Fonts'a **hiçbir istek
+### Fredoka
+
+| | |
+| --- | --- |
+| Dosya | `assets/fonts/fredoka-var-latin.woff2` |
+| Tasarımcı | Milena Brandão, Hafontia |
+| Lisans | **SIL Open Font License 1.1** |
+| Kaynak | https://fonts.google.com/specimen/Fredoka |
+
+Yalnızca giriş başlığında kullanılır.
+
+Yazı tipleri kendi sunucumuzdan servis edilir; Google Fonts'a **hiçbir istek
 gitmez**. Bu bir tasarım tercihi değil, gizlilik tercihidir: Google Fonts
 üzerinden çekilen bir yazı tipi ziyaretçinin IP adresini üçüncü bir tarafa
 iletir (bkz. Münih Eyalet Mahkemesi, 20 Ocak 2022, 3 O 17493/20).

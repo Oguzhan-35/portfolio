@@ -4,35 +4,30 @@
    Contents
    01. Render
    02. Theme toggle
-   03. Header: stuck state + reading progress
+   03. Header: stuck state
    04. Mobile menu
    05. Active section in nav
    06. Scroll reveal
-   07. Project filters
-   08. Detail modal
+   07. Detail modal
    ========================================================================== */
 
 import {
-  renderHero, renderAbout, renderSkills, renderProjects,
-  renderWebsites, renderResume, renderContact, detailMarkup,
-} from './render.js';
+  renderHero, renderWork, renderAbout, renderContact, detailMarkup,
+} from './render.js?v=2';
 
 
 /* ============================================================
    01. RENDER
    ============================================================ */
 renderHero();
+renderWork();
 renderAbout();
-renderSkills();
-renderProjects();
-renderWebsites();
-renderResume();
 renderContact();
 
 
 /* ============================================================
    02. THEME TOGGLE
-   The initial value is set by the inline script in <head> so the page
+   The initial value is set by the js/theme.js so the page
    never flashes the wrong colours. This only handles the switch.
    ============================================================ */
 const themeToggle = document.getElementById('theme-toggle');
@@ -49,29 +44,11 @@ themeToggle?.addEventListener('click', () => {
 
 
 /* ============================================================
-   03. HEADER — border once scrolled, plus a reading-progress line
+   03. HEADER — border once scrolled
    ============================================================ */
 const header = document.getElementById('header');
-const progress = document.getElementById('progress');
-
-let ticking = false;
-function onScroll() {
-  const y = window.scrollY;
-  header?.classList.toggle('is-stuck', y > 8);
-
-  if (progress) {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-  }
-  ticking = false;
-}
-
-window.addEventListener('scroll', () => {
-  if (!ticking) {
-    ticking = true;
-    requestAnimationFrame(onScroll);
-  }
-}, { passive: true });
+const onScroll = () => header?.classList.toggle('is-stuck', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 
@@ -88,6 +65,7 @@ function setMenu(open) {
   mobileMenu.hidden = false;           // must be visible for the transition
   mobileMenu.classList.toggle('is-open', open);
   document.body.classList.toggle('is-locked', open);
+  document.querySelectorAll('main, .footer').forEach((node) => { node.inert = open; });
 
   if (!open) {
     /* Hide it from assistive tech again once the fade has finished. */
@@ -130,16 +108,18 @@ const sections = navLinks
   .filter(Boolean);
 
 if (sections.length) {
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`);
-      });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-
-  sections.forEach((section) => spy.observe(section));
+  /* The last section whose top has passed the middle of the screen; the
+     bottom of the page always counts as the last one, the top as none. */
+  const mark = () => {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const current = atEnd
+      ? sections[sections.length - 1]
+      : sections.filter((s) => s.getBoundingClientRect().top < window.innerHeight / 2).pop();
+    const id = window.scrollY > 8 && current ? `#${current.id}` : '';
+    navLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === id));
+  };
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
 }
 
 
@@ -164,27 +144,7 @@ if (reduceMotion) {
 
 
 /* ============================================================
-   07. PROJECT FILTERS
-   ============================================================ */
-const filters = document.getElementById('projects-filters');
-
-filters?.addEventListener('click', (event) => {
-  const chip = event.target.closest('.chip');
-  if (!chip) return;
-
-  filters.querySelectorAll('.chip').forEach((node) => {
-    node.setAttribute('aria-selected', String(node === chip));
-  });
-
-  const wanted = chip.dataset.filter;
-  document.querySelectorAll('#projects-grid .card').forEach((card) => {
-    card.hidden = wanted !== 'all' && card.dataset.category !== wanted;
-  });
-});
-
-
-/* ============================================================
-   08. DETAIL MODAL
+   07. DETAIL MODAL
    <dialog> handles the focus trap and Escape natively; this adds
    content, backdrop-click closing and focus restoration.
    ============================================================ */
@@ -214,6 +174,7 @@ modal?.addEventListener('click', (event) => {
 });
 
 modal?.addEventListener('close', () => {
+  if (modal.open) return;
   document.body.classList.remove('is-locked');
   if (modalPanel) modalPanel.innerHTML = '';
   lastTrigger?.focus();

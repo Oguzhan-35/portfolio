@@ -9,9 +9,9 @@
 
 import * as THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/jsm/GLTFLoader.js';
-import { profile } from '../js/data/profile.js';
-import { cases } from './pages.js';
-import { buildPages, paintPage, coverFoil } from './pages.js';
+import { profile } from '../js/data/profile.js?v=2';
+import { cases } from './pages.js?v=2';
+import { buildPages, paintPage, coverFoil } from './pages.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -739,7 +739,7 @@ function buildClassicList() {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = (s.primary && s.primary.href) || '#';
-    a.textContent = `${s.name} — ${s.summary}`;
+    a.textContent = `${s.name}: ${s.summary}`;
     li.appendChild(a);
     ul.appendChild(li);
   });

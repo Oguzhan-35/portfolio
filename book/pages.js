@@ -12,11 +12,11 @@
      { x, y, w, h, href: '…' }             open a link
    ============================================================ */
 
-import { profile, about } from '../js/data/profile.js';
-import { websites } from '../js/data/websites.js';
-import { projects, categories } from '../js/data/projects.js';
-import { skills } from '../js/data/skills.js';
-import { resume } from '../js/data/resume.js';
+import { profile, about } from '../js/data/profile.js?v=2';
+import { websites } from '../js/data/websites.js?v=2';
+import { projects, categories } from '../js/data/projects.js?v=2';
+import { skills } from '../js/data/skills.js?v=2';
+import { resume } from '../js/data/resume.js?v=2';
 
 export const PAGE_W = 1024;
 export const PAGE_H = 640;
@@ -32,18 +32,6 @@ const GOLD = '#c79a45';
 
 /* Websites and analysis projects share one page layout, so normalise them here. */
 export const cases = [
-  ...websites.map((s) => ({
-    id: s.id,
-    name: s.name,
-    kind: s.type === 'client' ? 'CLIENT PROJECT' : 'CONCEPT WORK',
-    year: s.year,
-    summary: s.summary,
-    highlights: s.highlights,
-    technologies: s.technologies,
-    image: s.image,
-    primary: s.url ? { label: 'Visit live site ↗', href: s.url } : null,
-    secondary: s.github ? { label: 'Source ↗', href: s.github } : null,
-  })),
   ...projects.map((p) => ({
     id: p.id,
     name: p.title,
@@ -55,6 +43,18 @@ export const cases = [
     image: p.image,
     primary: p.github ? { label: 'View on GitHub ↗', href: p.github } : null,
     secondary: p.demo ? { label: 'Demo ↗', href: p.demo } : null,
+  })),
+  ...websites.map((s) => ({
+    id: s.id,
+    name: s.name,
+    kind: s.concept ? 'CONCEPT WEBSITE' : 'WEBSITE',
+    year: s.year,
+    summary: s.summary,
+    highlights: s.highlights,
+    technologies: s.technologies,
+    image: s.image,
+    primary: s.url ? { label: 'Visit live site ↗', href: s.url } : null,
+    secondary: s.github ? { label: 'Source ↗', href: s.github } : null,
   })),
 ];
 
@@ -139,10 +139,7 @@ function gutter(ctx, w, h, spine, a) {
   ctx.fillRect(0, top ? 0 : h - 80, w, 80);
 }
 
-function heading(ctx, label, n, x = 64, y = 56) {
-  spaced(ctx, true, 3);
-  text(ctx, n, x, y, MONO(15), ACCENT);
-  spaced(ctx, false);
+function heading(ctx, label, x = 64, y = 56) {
   text(ctx, label, x, y + 26, font(800, 52), INK);
 }
 
@@ -230,9 +227,6 @@ function paintIntro(ctx, w, h) {
   ctx.fillRect(0, 0, w, h);
   gutter(ctx, w, h, 'right', 0.35);
 
-  spaced(ctx, true, 3);
-  text(ctx, 'HELLO', 86, 84, MONO(15), GOLD);
-  spaced(ctx, false);
   text(ctx, profile.name, 86, 112, font(800, 66), PAPER);
   text(ctx, `${profile.title} · ${profile.subtitle}`, 86, 196, font(600, 22), GOLD);
   para(ctx, profile.intro, 86, 252, 760, 190, { max: 25, min: 16, color: '#cfc9bd' });
@@ -250,7 +244,7 @@ function paintIntro(ctx, w, h) {
 
 function paintContents(ctx, w, h, env) {
   paper(ctx, w, h, 'left');
-  heading(ctx, 'Contents', '— INDEX');
+  heading(ctx, 'Contents');
   const rects = [];
   const rows = env.contents;
   const y0 = 150;
@@ -401,7 +395,7 @@ function paintCaseText(site) {
 
 function paintAbout(ctx, w, h) {
   paper(ctx, w, h, 'right');
-  heading(ctx, 'About', '— WHO');
+  heading(ctx, 'About');
   const cw = w - 64 - 76;
   const y = para(ctx, about.paragraphs[0], 64, 150, cw, 150, { max: 24, min: 16 });
   para(ctx, about.paragraphs[1], 64, y + 14, cw, 150, { max: 24, min: 16 });
@@ -414,7 +408,7 @@ function paintAbout(ctx, w, h) {
 
 function paintSkills(ctx, w, h) {
   paper(ctx, w, h, 'left');
-  heading(ctx, 'Skills', '— TOOLKIT');
+  heading(ctx, 'Skills');
   const colW = (w - 64 - 64 - 36) / 2;
   skills.slice(0, 4).forEach((cat, i) => {
     const x = 64 + (i % 2) * (colW + 36);
@@ -429,7 +423,7 @@ function paintSkills(ctx, w, h) {
 
 function paintExperience(ctx, w, h) {
   paper(ctx, w, h, 'right');
-  heading(ctx, 'Experience', '— PATH');
+  heading(ctx, 'Experience');
   const cw = w - 64 - 76;
   let y = 160;
   resume.experience.slice(0, 4).forEach((e) => {
@@ -453,7 +447,7 @@ function paintExperience(ctx, w, h) {
 
 function paintContact(ctx, w, h, env) {
   paper(ctx, w, h, 'left');
-  heading(ctx, 'Contact', '— SAY HELLO');
+  heading(ctx, 'Contact');
   const rects = [];
   const rows = [];
   if (profile.email) rows.push(['Email', profile.email, `mailto:${profile.email}`]);
@@ -490,10 +484,10 @@ export function buildPages(env) {
       page: i + 2,
       go: i + 2,
     })),
-    { title: 'About', note: 'Who is behind the work', page: aboutSpread, go: aboutSpread },
-    { title: 'Skills', note: 'Analysis · data · development', page: aboutSpread, go: aboutSpread },
+    { title: 'About', page: aboutSpread, go: aboutSpread },
+    { title: 'Skills', note: 'Data · tools · web', page: aboutSpread, go: aboutSpread },
     { title: 'Experience', note: 'Work and education', page: expSpread, go: expSpread },
-    { title: 'Contact & CV', note: 'Get in touch', page: expSpread, go: expSpread },
+    { title: 'Contact & CV', page: expSpread, go: expSpread },
   ];
 
   const cover = { paint: paintCover, w: COVER_W, h: COVER_H, face: 'front', round: 34 };
